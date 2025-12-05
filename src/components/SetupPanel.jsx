@@ -1,51 +1,43 @@
-import { useState } from 'react'
-import './SetupPanel.css'
+import { useState } from "react";
+import "./SetupPanel.css";
 
-function SetupPanel({ 
-  names, 
-  setNames, 
-  groups, 
-  setGroups, 
-  picksPerGroup, 
-  setPicksPerGroup,
-  onStartCeremony 
-}) {
-  const [namesInput, setNamesInput] = useState('')
+function SetupPanel({ names, setNames, groups, setGroups, picksPerGroup, setPicksPerGroup, onStartCeremony }) {
+  const [namesInput, setNamesInput] = useState("");
 
   const handleNamesChange = (e) => {
-    const value = e.target.value
-    setNamesInput(value)
+    const value = e.target.value;
+    setNamesInput(value);
     // Parse names (one per line or comma-separated)
     const parsed = value
       .split(/[\n,]/)
-      .map(n => n.trim())
-      .filter(n => n.length > 0)
-    setNames(parsed)
-  }
+      .map((n) => n.trim())
+      .filter((n) => n.length > 0);
+    setNames(parsed);
+  };
 
   const handleNumGroupsChange = (e) => {
-    const num = Math.max(1, Math.min(12, parseInt(e.target.value) || 1))
-    const newGroups = []
+    const num = Math.max(1, Math.min(12, parseInt(e.target.value) || 1));
+    const newGroups = [];
     for (let i = 0; i < num; i++) {
       if (groups[i]) {
-        newGroups.push(groups[i])
+        newGroups.push(groups[i]);
       } else {
-        newGroups.push({ id: i + 1, name: `District ${i + 1}`, picks: [] })
+        newGroups.push({ id: i + 1, name: `District ${i + 1}`, picks: [] });
       }
     }
-    setGroups(newGroups)
-  }
+    setGroups(newGroups);
+  };
 
   const handleGroupNameChange = (index, newName) => {
-    setGroups(prev => {
-      const updated = [...prev]
-      updated[index] = { ...updated[index], name: newName }
-      return updated
-    })
-  }
+    setGroups((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], name: newName };
+      return updated;
+    });
+  };
 
-  const totalPicks = groups.length * picksPerGroup
-  const canStart = names.length > 0 && totalPicks <= names.length
+  const totalPicks = groups.length * picksPerGroup;
+  const canStart = names.length > 0 && totalPicks <= names.length;
 
   return (
     <div className="setup-panel">
@@ -58,14 +50,7 @@ function SetupPanel({
           </div>
           <div className="input-group">
             <label htmlFor="names-input">Enter all names (one per line or comma-separated)</label>
-            <textarea
-              id="names-input"
-              className="names-textarea"
-              value={namesInput}
-              onChange={handleNamesChange}
-              placeholder="Katniss Everdeen&#10;Peeta Mellark&#10;Finnick Odair&#10;Johanna Mason&#10;..."
-              rows={10}
-            />
+            <textarea id="names-input" className="names-textarea" value={namesInput} onChange={handleNamesChange} placeholder={"Katniss Everdeen\nPeeta Mellark\nFinnick Odair\nJohanna Mason\n..."} rows={10} />
           </div>
           {names.length > 0 && (
             <div className="names-preview">
@@ -76,9 +61,7 @@ function SetupPanel({
                     {name}
                   </span>
                 ))}
-                {names.length > 15 && (
-                  <span className="name-chip more">+{names.length - 15} more</span>
-                )}
+                {names.length > 15 && <span className="name-chip more">+{names.length - 15} more</span>}
               </div>
             </div>
           )}
@@ -89,32 +72,16 @@ function SetupPanel({
           <div className="section-header">
             <h2>Districts</h2>
           </div>
-          
+
           <div className="config-row">
             <div className="input-group">
               <label htmlFor="num-groups">Number of Districts</label>
-              <input
-                id="num-groups"
-                type="number"
-                min="1"
-                max="12"
-                value={groups.length}
-                onChange={handleNumGroupsChange}
-                className="number-input"
-              />
+              <input id="num-groups" type="number" min="1" max="12" value={groups.length} onChange={handleNumGroupsChange} className="number-input" />
             </div>
-            
+
             <div className="input-group">
               <label htmlFor="picks-per">Tributes per District</label>
-              <input
-                id="picks-per"
-                type="number"
-                min="1"
-                max="20"
-                value={picksPerGroup}
-                onChange={(e) => setPicksPerGroup(Math.max(1, parseInt(e.target.value) || 1))}
-                className="number-input"
-              />
+              <input id="picks-per" type="number" min="1" max="20" value={picksPerGroup} onChange={(e) => setPicksPerGroup(Math.max(1, parseInt(e.target.value) || 1))} className="number-input" />
             </div>
           </div>
 
@@ -124,13 +91,7 @@ function SetupPanel({
               {groups.map((group, index) => (
                 <div key={group.id} className="group-input-row" style={{ animationDelay: `${index * 0.05}s` }}>
                   <span className="group-number">{index + 1}</span>
-                  <input
-                    type="text"
-                    value={group.name}
-                    onChange={(e) => handleGroupNameChange(index, e.target.value)}
-                    className="group-name-input"
-                    placeholder={`District ${index + 1}`}
-                  />
+                  <input type="text" value={group.name} onChange={(e) => handleGroupNameChange(index, e.target.value)} className="group-name-input" placeholder={`District ${index + 1}`} />
                 </div>
               ))}
             </div>
@@ -143,32 +104,21 @@ function SetupPanel({
             </div>
             <div className="summary-item">
               <span className="summary-label">Available names:</span>
-              <span className={`summary-value ${names.length < totalPicks ? 'insufficient' : ''}`}>
-                {names.length}
-              </span>
+              <span className={`summary-value ${names.length < totalPicks ? "insufficient" : ""}`}>{names.length}</span>
             </div>
           </div>
         </section>
       </div>
 
       <div className="start-ceremony-wrapper">
-        <button 
-          className="start-ceremony-btn"
-          onClick={onStartCeremony}
-          disabled={!canStart}
-        >
+        <button className="start-ceremony-btn" onClick={onStartCeremony} disabled={!canStart}>
           <span className="btn-text">Begin the Reaping</span>
           <span className="btn-icon">⚔</span>
         </button>
-        {!canStart && names.length > 0 && (
-          <p className="warning-text">
-            Need {totalPicks - names.length} more names to proceed
-          </p>
-        )}
+        {!canStart && names.length > 0 && <p className="warning-text">Need {totalPicks - names.length} more names to proceed</p>}
       </div>
     </div>
-  )
+  );
 }
 
-export default SetupPanel
-
+export default SetupPanel;

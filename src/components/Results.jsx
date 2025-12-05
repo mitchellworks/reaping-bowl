@@ -1,28 +1,45 @@
-import { useEffect, useState } from 'react'
-import './Results.css'
+import { useEffect, useState, useRef } from "react";
+import "./Results.css";
 
 function Results({ results, onReset }) {
-  const [visibleGroups, setVisibleGroups] = useState([])
-  const [showConfetti, setShowConfetti] = useState(false)
+  const [visibleGroups, setVisibleGroups] = useState([]);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const timeoutsRef = useRef([]);
 
   useEffect(() => {
+    // Clear any existing timeouts from previous renders
+    timeoutsRef.current.forEach(clearTimeout);
+    timeoutsRef.current = [];
+
+    // Reset state when results change
+    setVisibleGroups([]);
+    setShowConfetti(false);
+
     // Stagger the reveal of each group
     results.forEach((_, index) => {
-      setTimeout(() => {
-        setVisibleGroups(prev => [...prev, index])
-      }, index * 400)
-    })
+      const timeoutId = setTimeout(() => {
+        setVisibleGroups((prev) => [...prev, index]);
+      }, index * 400);
+      timeoutsRef.current.push(timeoutId);
+    });
 
     // Show confetti after all groups are revealed
-    setTimeout(() => {
-      setShowConfetti(true)
-    }, results.length * 400 + 500)
-  }, [results])
+    const confettiTimeoutId = setTimeout(() => {
+      setShowConfetti(true);
+    }, results.length * 400 + 500);
+    timeoutsRef.current.push(confettiTimeoutId);
+
+    // Cleanup function to clear all timeouts on unmount or re-render
+    return () => {
+      timeoutsRef.current.forEach(clearTimeout);
+      timeoutsRef.current = [];
+    };
+  }, [results]);
 
   return (
     <div className="results">
       {showConfetti && <Confetti />}
-      
+
       <div className="results-header">
         <h2 className="results-title">The Tributes Have Been Chosen</h2>
         <p className="results-subtitle">May the odds be ever in their favor</p>
@@ -30,22 +47,14 @@ function Results({ results, onReset }) {
 
       <div className="results-grid">
         {results.map((group, index) => (
-          <div
-            key={group.id}
-            className={`result-card ${visibleGroups.includes(index) ? 'visible' : ''}`}
-            style={{ '--index': index }}
-          >
+          <div key={group.id} className={`result-card ${visibleGroups.includes(index) ? "visible" : ""}`} style={{ "--index": index }}>
             <div className="result-card-header">
               <span className="district-badge">{index + 1}</span>
               <h3 className="district-title">{group.name}</h3>
             </div>
             <div className="tributes-list">
               {group.picks.map((name, pickIndex) => (
-                <div
-                  key={`${name}-${pickIndex}`}
-                  className="tribute-item"
-                  style={{ '--pick-index': pickIndex }}
-                >
+                <div key={`${name}-${pickIndex}`} className="tribute-item" style={{ "--pick-index": pickIndex }}>
                   <span className="tribute-icon">⚔</span>
                   <span className="tribute-name">{name}</span>
                 </div>
@@ -63,7 +72,7 @@ function Results({ results, onReset }) {
         </button>
       </div>
     </div>
-  )
+  );
 }
 
 function Confetti() {
@@ -72,30 +81,29 @@ function Confetti() {
     x: Math.random() * 100,
     delay: Math.random() * 3,
     duration: 3 + Math.random() * 2,
-    color: ['var(--gold)', 'var(--gold-light)', 'var(--crimson)', 'var(--ember)'][Math.floor(Math.random() * 4)],
+    color: ["var(--gold)", "var(--gold-light)", "var(--crimson)", "var(--ember)"][Math.floor(Math.random() * 4)],
     size: 4 + Math.random() * 8,
-    rotation: Math.random() * 360
-  }))
+    rotation: Math.random() * 360,
+  }));
 
   return (
     <div className="confetti-container">
-      {particles.map(p => (
+      {particles.map((p) => (
         <div
           key={p.id}
           className="confetti-piece"
           style={{
-            '--x': `${p.x}%`,
-            '--delay': `${p.delay}s`,
-            '--duration': `${p.duration}s`,
-            '--color': p.color,
-            '--size': `${p.size}px`,
-            '--rotation': `${p.rotation}deg`
+            "--x": `${p.x}%`,
+            "--delay": `${p.delay}s`,
+            "--duration": `${p.duration}s`,
+            "--color": p.color,
+            "--size": `${p.size}px`,
+            "--rotation": `${p.rotation}deg`,
           }}
         />
       ))}
     </div>
-  )
+  );
 }
 
-export default Results
-
+export default Results;
