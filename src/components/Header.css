@@ -1,0 +1,140 @@
+.header {
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 175, 55, 0.1) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.header-ornament {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: var(--gold);
+  animation: ornamentGlow 3s ease-in-out infinite;
+}
+
+.header-ornament.left {
+  left: 2rem;
+  animation-delay: 0s;
+}
+
+.header-ornament.right {
+  right: 2rem;
+  animation-delay: 1.5s;
+}
+
+@keyframes ornamentGlow {
+  0%, 100% { 
+    opacity: 0.5;
+    text-shadow: 0 0 10px var(--gold-glow);
+  }
+  50% { 
+    opacity: 1;
+    text-shadow: 0 0 30px var(--gold-glow), 0 0 50px var(--gold-glow);
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  margin-bottom: 0.5rem;
+}
+
+.title-small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  animation: slideUp 0.6s ease-out;
+}
+
+.title-main {
+  display: block;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    135deg,
+    var(--gold-dark) 0%,
+    var(--gold-light) 25%,
+    var(--gold) 50%,
+    var(--gold-light) 75%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideUp 0.6s ease-out 0.1s backwards, shimmer 4s linear infinite;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  animation: slideUp 0.6s ease-out 0.2s backwards;
+}
+
+.header-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 500px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold) 50%,
+    transparent 100%
+  );
+  animation: lineExpand 1s ease-out 0.4s backwards;
+}
+
+@keyframes lineExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 60%;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1.5rem 1rem;
+  }
+  
+  .header-ornament {
+    display: none;
+  }
+}
+

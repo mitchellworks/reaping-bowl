@@ -1,0 +1,184 @@
+:root {
+  /* Dark dramatic palette */
+  --bg-primary: #0a0a12;
+  --bg-secondary: #12121f;
+  --bg-tertiary: #1a1a2e;
+  
+  /* Gold accents */
+  --gold-dark: #8B7355;
+  --gold: #D4AF37;
+  --gold-light: #F4E4BA;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+  
+  /* Accent colors */
+  --crimson: #8B0000;
+  --crimson-glow: rgba(139, 0, 0, 0.5);
+  --ember: #FF6B35;
+  
+  /* Text */
+  --text-primary: #F4E4BA;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606070;
+  
+  /* Fonts */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Crimson Text', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 80%, var(--crimson-glow) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, var(--gold-glow) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(26, 26, 46, 0.8) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: backgroundPulse 8s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Floating particles */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, var(--gold-light), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--gold), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--gold-light), transparent),
+    radial-gradient(2px 2px at 130px 80px, var(--gold), transparent),
+    radial-gradient(1px 1px at 160px 30px, var(--gold-light), transparent);
+  background-size: 200px 100px;
+  animation: particleFloat 20s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100px); }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--gold);
+  color: var(--bg-primary);
+}
+
+/* Focus styling */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Utility animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px var(--gold-glow),
+                0 0 40px rgba(212, 175, 55, 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 30px var(--gold-glow),
+                0 0 60px rgba(212, 175, 55, 0.3);
+  }
+}
+
+@keyframes textGlow {
+  0%, 100% { 
+    text-shadow: 0 0 10px var(--gold-glow),
+                 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+  50% { 
+    text-shadow: 0 0 20px var(--gold-glow),
+                 0 0 40px rgba(212, 175, 55, 0.5);
+  }
+}
+
