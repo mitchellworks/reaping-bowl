@@ -1,10 +1,14 @@
 import { useEffect, useState, useRef } from "react";
+import { useSoundEffects } from "../hooks/useSoundEffects";
 import "./Results.css";
 
 function Results({ results, onReset }) {
   const [visibleGroups, setVisibleGroups] = useState([]);
   const [showConfetti, setShowConfetti] = useState(false);
   const timeoutsRef = useRef([]);
+  const hasPlayedFanfare = useRef(false);
+  
+  const { playClick, playComplete } = useSoundEffects();
 
   useEffect(() => {
     // Clear any existing timeouts from previous renders
@@ -14,6 +18,12 @@ function Results({ results, onReset }) {
     // Reset state when results change
     setVisibleGroups([]);
     setShowConfetti(false);
+    
+    // Play completion fanfare (only once per results view)
+    if (!hasPlayedFanfare.current && results.length > 0) {
+      playComplete();
+      hasPlayedFanfare.current = true;
+    }
 
     // Stagger the reveal of each group
     results.forEach((_, index) => {
@@ -34,7 +44,7 @@ function Results({ results, onReset }) {
       timeoutsRef.current.forEach(clearTimeout);
       timeoutsRef.current = [];
     };
-  }, [results]);
+  }, [results, playComplete]);
 
   return (
     <div className="results">
@@ -66,7 +76,7 @@ function Results({ results, onReset }) {
       </div>
 
       <div className="results-actions">
-        <button className="reset-btn" onClick={onReset}>
+        <button className="reset-btn" onClick={() => { playClick(); onReset(); }}>
           <span className="reset-btn-text">New Reaping</span>
           <span className="reset-btn-icon">🔄</span>
         </button>

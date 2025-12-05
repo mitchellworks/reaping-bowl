@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import SetupPanel from "./components/SetupPanel";
 import ReapingCeremony from "./components/ReapingCeremony";
 import Results from "./components/Results";
+import AudioPlayer from "./components/AudioPlayer";
 import "./App.css";
 
 function App() {
@@ -84,6 +85,8 @@ function App() {
       <footer className="footer">
         <p>May the odds be ever in your favor</p>
       </footer>
+
+      <AudioPlayer />
     </div>
   );
 }

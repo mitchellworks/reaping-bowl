@@ -370,9 +370,18 @@
   }
 }
 
-/* Draw Button */
+/* Controls */
 .ceremony-controls {
   margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .draw-btn {
@@ -409,10 +418,19 @@
 
 .draw-btn:disabled {
   cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .draw-btn.drawing {
   animation: shimmer 1s linear infinite;
+}
+
+.draw-btn.auto-active {
+  background: linear-gradient(
+    135deg,
+    var(--crimson) 0%,
+    var(--ember) 100%
+  );
 }
 
 .draw-btn-icon {
@@ -422,6 +440,61 @@
 
 .draw-btn:not(:disabled):hover .draw-btn-icon {
   transform: rotate(-10deg) scale(1.1);
+}
+
+/* Auto Toggle Button */
+.auto-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auto-toggle-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.auto-toggle-btn.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--text-primary);
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--crimson-glow);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--crimson-glow), 0 0 40px rgba(139, 0, 0, 0.3);
+  }
+}
+
+.auto-toggle-icon {
+  font-size: 1rem;
+}
+
+.auto-toggle-text {
+  text-transform: uppercase;
+}
+
+.auto-mode-hint {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ember);
+  animation: fadeIn 0.3s ease-out;
 }
 
 /* Remaining Count */
@@ -460,9 +533,23 @@
     padding: 1.5rem 2rem;
   }
   
+  .controls-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
   .draw-btn {
     font-size: 1rem;
     padding: 0.875rem 2rem;
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+  
+  .auto-toggle-btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
   }
 }
 

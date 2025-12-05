@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useSoundEffects } from "../hooks/useSoundEffects";
 import "./SetupPanel.css";
 
 function SetupPanel({ names, setNames, groups, setGroups, picksPerGroup, setPicksPerGroup, onStartCeremony }) {
   const [namesInput, setNamesInput] = useState("");
+  const { playClick } = useSoundEffects();
 
   const handleNamesChange = (e) => {
     const value = e.target.value;
@@ -111,7 +113,7 @@ function SetupPanel({ names, setNames, groups, setGroups, picksPerGroup, setPick
       </div>
 
       <div className="start-ceremony-wrapper">
-        <button className="start-ceremony-btn" onClick={onStartCeremony} disabled={!canStart}>
+        <button className="start-ceremony-btn" onClick={() => { playClick(); onStartCeremony(); }} disabled={!canStart}>
           <span className="btn-text">Begin the Reaping</span>
           <span className="btn-icon">⚔</span>
         </button>
